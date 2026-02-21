@@ -1,0 +1,5 @@
+node_modules/
+dist/
+src/data/composables.json
+ROADMAP.md
+.env
