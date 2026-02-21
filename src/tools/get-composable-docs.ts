@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { getComposable } from '../data/search-index.js';
 
 export const getComposableDocsSchema = z.object({
-  name: z.string().describe('Exact composable function name (e.g. "useMouse", "onClickOutside")'),
+  name: z.string().min(1).describe('Exact composable function name (e.g. "useMouse", "onClickOutside")'),
 });
 
 export type GetComposableDocsInput = z.infer<typeof getComposableDocsSchema>;

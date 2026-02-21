@@ -52,7 +52,7 @@ export function searchComposables(
       matchType = 'name prefix';
     }
     // Alias match
-    else if (c.alias.some(a => a.toLowerCase() === q || a.toLowerCase().includes(q))) {
+    else if (c.alias.some(a => a.toLowerCase() === q || (q.length >= 3 && a.toLowerCase().includes(q)))) {
       score = 85;
       matchType = 'alias';
     }

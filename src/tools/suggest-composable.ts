@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { suggestComposables } from '../data/search-index.js';
 
 export const suggestComposableSchema = z.object({
-  useCase: z.string().describe('Natural language description of what you want to do (e.g. "persist data in browser", "detect screen size")'),
-  maxSuggestions: z.number().optional().default(5).describe('Maximum number of suggestions (default 5)'),
+  useCase: z.string().min(1).describe('Natural language description of what you want to do (e.g. "persist data in browser", "detect screen size")'),
+  maxSuggestions: z.number().min(1).max(20).optional().default(5).describe('Maximum number of suggestions (default 5)'),
 });
 
 export type SuggestComposableInput = z.infer<typeof suggestComposableSchema>;

@@ -2,10 +2,10 @@ import { z } from 'zod';
 import { searchComposables } from '../data/search-index.js';
 
 export const searchComposablesSchema = z.object({
-  query: z.string().describe('Search query — function name, keyword, or concept'),
+  query: z.string().min(1).describe('Search query — function name, keyword, or concept'),
   category: z.string().optional().describe('Filter by category (e.g. "Browser", "State", "Sensors")'),
   package: z.string().optional().describe('Filter by package (e.g. "core", "shared", "integrations")'),
-  limit: z.number().optional().default(10).describe('Max results to return (default 10)'),
+  limit: z.number().min(1).max(100).optional().default(10).describe('Max results to return (default 10)'),
 });
 
 export type SearchComposablesInput = z.infer<typeof searchComposablesSchema>;
