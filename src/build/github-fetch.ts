@@ -1,6 +1,10 @@
 import { RAW_BASE, API_BASE, CONCURRENCY, type PackageName } from './config.js';
 import pLimit from 'p-limit';
 
+if (!process.env.GITHUB_TOKEN) {
+  console.warn('Warning: GITHUB_TOKEN is not set. Requests may be rate-limited.');
+}
+
 const limit = pLimit(CONCURRENCY);
 
 async function fetchWithRetry(url: string, retries = 3): Promise<string | null> {
@@ -10,7 +14,7 @@ async function fetchWithRetry(url: string, retries = 3): Promise<string | null> 
       if (process.env.GITHUB_TOKEN) {
         headers['Authorization'] = `token ${process.env.GITHUB_TOKEN}`;
       }
-      const res = await fetch(url, { headers });
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
       if (res.status === 404) return null;
       if (!res.ok) {
         if (res.status === 403 || res.status === 429) {
@@ -42,13 +46,25 @@ export async function discoverComposables(pkg: PackageName): Promise<string[]> {
     headers['Authorization'] = `token ${process.env.GITHUB_TOKEN}`;
   }
 
-  const res = await fetch(url, { headers });
+  let res: Response;
+  try {
+    res = await fetch(url, { headers, signal: AbortSignal.timeout(30_000) });
+  } catch (err) {
+    console.warn(`Failed to discover composables in ${pkg}: ${err}`);
+    return [];
+  }
   if (!res.ok) {
     console.warn(`Failed to list ${pkg}: HTTP ${res.status}`);
     return [];
   }
 
-  const items = (await res.json()) as Array<{ name: string; type: string }>;
+  let items: Array<{ name: string; type: string }>;
+  try {
+    items = (await res.json()) as Array<{ name: string; type: string }>;
+  } catch (err) {
+    console.warn(`Failed to parse JSON for ${pkg}: ${err}`);
+    return [];
+  }
   return items
     .filter(item => item.type === 'dir' && (item.name.startsWith('use') || item.name.startsWith('on')))
     .map(item => item.name);

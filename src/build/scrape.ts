@@ -92,6 +92,11 @@ async function main() {
     }
   }
 
+  if (allComposables.length === 0) {
+    console.error('Error: No composables were scraped. Aborting to avoid writing empty data.');
+    process.exit(1);
+  }
+
   const outPath = resolve(__dirname, '..', 'data', 'composables.json');
   writeFileSync(outPath, JSON.stringify(allComposables, null, 2));
   console.log(`\nDone! Wrote ${allComposables.length} composables to ${outPath}`);
