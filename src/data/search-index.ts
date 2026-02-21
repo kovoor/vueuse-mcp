@@ -125,6 +125,7 @@ const USE_CASE_MAP: Record<string, string[]> = {
   'event listener': ['useEventListener'],
   'page title': ['useTitle'],
   'document head': ['useTitle'],
+  'color picker': ['useEyeDropper'],
   'image lazy loading': ['useIntersectionObserver', 'useImage'],
   'device orientation': ['useDeviceOrientation', 'useDeviceMotion'],
   'battery status': ['useBattery'],
