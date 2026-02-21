@@ -17,6 +17,14 @@
     "ai",
     "coding-agent"
   ],
+  "bin": {
+    "vueuse-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=18"
   },
