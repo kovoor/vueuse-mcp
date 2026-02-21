@@ -5,7 +5,7 @@ Thanks for your interest in contributing to VueUse MCP!
 ## Setup
 
 ```bash
-git clone https://github.com/jakekovoor/vueuse-mcp.git
+git clone https://github.com/kovoor/vueuse-mcp.git
 cd vueuse-mcp
 npm install
 npm run scrape    # fetch composable data from GitHub

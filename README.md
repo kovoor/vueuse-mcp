@@ -74,7 +74,7 @@ Set a `GITHUB_TOKEN` environment variable to avoid rate limits during scraping. 
 ## Development
 
 ```bash
-git clone https://github.com/jakekovoor/vueuse-mcp.git
+git clone https://github.com/kovoor/vueuse-mcp.git
 cd vueuse-mcp
 npm install
 npm run scrape    # fetch composable data from GitHub
