@@ -34,7 +34,7 @@ export function searchComposables(
 
   for (const c of data) {
     if (options.category && c.category.toLowerCase() !== options.category.toLowerCase()) continue;
-    if (options.package && c.package !== options.package) continue;
+    if (options.package && c.package.toLowerCase() !== options.package.toLowerCase()) continue;
 
     let score = 0;
     let matchType = '';
@@ -210,7 +210,7 @@ export function listCategories(packageFilter?: string): Array<{ category: string
   const catMap = new Map<string, { count: number; packages: Set<string> }>();
 
   for (const c of data) {
-    if (packageFilter && c.package !== packageFilter) continue;
+    if (packageFilter && c.package.toLowerCase() !== packageFilter.toLowerCase()) continue;
     const existing = catMap.get(c.category);
     if (existing) {
       existing.count++;
