@@ -1,6 +1,7 @@
 {
   "name": "vueuse-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.kovoor/vueuse-mcp",
   "description": "MCP server that gives AI coding agents instant access to VueUse documentation — search composables, read docs, and get suggestions",
   "type": "module",
   "license": "MIT",

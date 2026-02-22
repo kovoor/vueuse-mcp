@@ -19,7 +19,7 @@ You don't need to manually call any tools. The agent decides when to use them ba
 ### Claude Code
 
 ```bash
-claude mcp add vueuse-mcp node /path/to/vueuse-mcp/dist/index.js
+claude mcp add vueuse-mcp -- npx vueuse-mcp
 ```
 
 ### Codex CLI
@@ -30,8 +30,8 @@ Add to your MCP config:
 {
   "servers": {
     "vueuse": {
-      "command": "node",
-      "args": ["/path/to/vueuse-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["vueuse-mcp"]
     }
   }
 }
@@ -45,8 +45,8 @@ Add to your `opencode.json`:
 {
   "mcp": {
     "vueuse": {
-      "command": "node",
-      "args": ["/path/to/vueuse-mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["vueuse-mcp"]
     }
   }
 }
